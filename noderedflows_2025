@@ -34,8 +34,8 @@
             "5f225c2ead2d6aef",
             "aeb9693662fa6b9d"
         ],
-        "x": 654,
-        "y": 139,
+        "x": 934,
+        "y": 119,
         "w": 572,
         "h": 262
     },
@@ -60,11 +60,15 @@
             "52ea5801cb6006e9",
             "42220720a19274df",
             "c57c29c6c311acad",
-            "f4f72916cf154949"
+            "f4f72916cf154949",
+            "chg_specific",
+            "sw_specific",
+            "exec_find_each",
+            "fn_assign_each"
         ],
         "x": 14,
-        "y": 139,
-        "w": 632,
+        "y": 119,
+        "w": 912,
         "h": 282
     },
     {
@@ -102,7 +106,7 @@
             "debug_list_files"
         ],
         "x": 14,
-        "y": 31.5,
+        "y": 11.5,
         "w": 792,
         "h": 97
     },
@@ -172,12 +176,14 @@
             "519df851393b7b2f",
             "32744de9ed5bdf1e",
             "778a3b03d7806aac",
-            "69353dcc7a81592b"
+            "69353dcc7a81592b",
+            "trig_save_audio",
+            "file_save_audio"
         ],
         "x": 654,
         "y": 419,
-        "w": 652,
-        "h": 282
+        "w": 872,
+        "h": 269.5
     },
     {
         "id": "f95d023b77de1473",
@@ -221,12 +227,33 @@
         "h": 137
     },
     {
+        "id": "773114dbb4414046",
+        "type": "group",
+        "z": "abad9a88ca0d6f8d",
+        "name": "Restore speaker choice",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "inj_restore_audio",
+            "filein_audio",
+            "json_audio",
+            "fn_restore_audio",
+            "exec_restore_audio",
+            "dbg_restore_audio"
+        ],
+        "x": 14,
+        "y": 1019,
+        "w": 612,
+        "h": 209.5
+    },
+    {
         "id": "c57c29c6c311acad",
         "type": "junction",
         "z": "abad9a88ca0d6f8d",
         "g": "50f3b47b1d62d456",
-        "x": 560,
-        "y": 240,
+        "x": 780,
+        "y": 280,
         "wires": [
             [
                 "b8fb5788d174801a",
@@ -438,7 +465,7 @@
         "payload": "",
         "payloadType": "date",
         "x": 120,
-        "y": 80,
+        "y": 60,
         "wires": [
             [
                 "exec_list_files"
@@ -459,7 +486,7 @@
         "oldrc": false,
         "name": "find",
         "x": 270,
-        "y": 80,
+        "y": 60,
         "wires": [
             [
                 "function_assign_global"
@@ -482,7 +509,7 @@
         "finalize": "",
         "libs": [],
         "x": 460,
-        "y": 80,
+        "y": 60,
         "wires": [
             [
                 "debug_list_files"
@@ -504,7 +531,7 @@
         "statusVal": "payload",
         "statusType": "auto",
         "x": 680,
-        "y": 80,
+        "y": 60,
         "wires": []
     },
     {
@@ -520,8 +547,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 450,
-        "y": 300,
+        "x": 570,
+        "y": 360,
         "wires": [
             [
                 "c57c29c6c311acad"
@@ -543,7 +570,7 @@
         "read": false,
         "bcm": true,
         "x": 110,
-        "y": 300,
+        "y": 280,
         "wires": [
             [
                 "d07147c9e3559671"
@@ -568,11 +595,11 @@
         "drop": true,
         "allowrate": false,
         "outputs": 1,
-        "x": 290,
-        "y": 300,
+        "x": 330,
+        "y": 280,
         "wires": [
             [
-                "function_pick_random"
+                "exec_find_each"
             ]
         ]
     },
@@ -584,7 +611,7 @@
         "name": "Play Frasier",
         "info": "This is the routine to play a Frasier episode when pressing Key 1",
         "x": 130,
-        "y": 180,
+        "y": 160,
         "wires": []
     },
     {
@@ -602,7 +629,7 @@
         "rh": 0,
         "inputs": 0,
         "x": 110,
-        "y": 380,
+        "y": 360,
         "wires": [
             [
                 "7780ca1ff63e28f2"
@@ -628,7 +655,7 @@
         "repair": false,
         "outputs": 1,
         "x": 240,
-        "y": 380,
+        "y": 360,
         "wires": [
             [
                 "d07147c9e3559671"
@@ -653,7 +680,7 @@
         "topic": "",
         "payloadType": "date",
         "x": 140,
-        "y": 260,
+        "y": 240,
         "wires": [
             [
                 "d07147c9e3559671"
@@ -699,8 +726,8 @@
         "correl": "",
         "expiry": "",
         "broker": "7ad2277394b478ef",
-        "x": 960,
-        "y": 240,
+        "x": 1240,
+        "y": 220,
         "wires": []
     },
     {
@@ -723,8 +750,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 760,
-        "y": 180,
+        "x": 1040,
+        "y": 160,
         "wires": [
             [
                 "614515168d71178a"
@@ -789,8 +816,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 960,
-        "y": 180,
+        "x": 1240,
+        "y": 160,
         "wires": [
             [
                 "596391fe7b3f5847"
@@ -810,8 +837,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 770,
-        "y": 260,
+        "x": 1050,
+        "y": 240,
         "wires": [
             [
                 "f3ed82aa14152584",
@@ -834,8 +861,8 @@
         "targetType": "msg",
         "statusVal": "payload",
         "statusType": "auto",
-        "x": 770,
-        "y": 340,
+        "x": 1050,
+        "y": 320,
         "wires": []
     },
     {
@@ -875,7 +902,7 @@
         "targetType": "msg",
         "statusVal": "payload[1]",
         "statusType": "auto",
-        "x": 450,
+        "x": 810,
         "y": 360,
         "wires": []
     },
@@ -907,8 +934,8 @@
         "links": [
             "0bdf25ad2db8b823"
         ],
-        "x": 605,
-        "y": 300,
+        "x": 865,
+        "y": 280,
         "wires": []
     },
     {
@@ -1197,7 +1224,7 @@
         "topic": "topic",
         "topicType": "msg",
         "x": 110,
-        "y": 340,
+        "y": 320,
         "wires": [
             [
                 "d07147c9e3559671"
@@ -1239,20 +1266,22 @@
         "z": "abad9a88ca0d6f8d",
         "g": "50f3b47b1d62d456",
         "name": "Pick specific",
-        "func": "// Retrieve the global array of file paths\nlet filePaths = global.get('filePaths');\n\n// Check if the array exists and has elements\nif (Array.isArray(filePaths) && filePaths.length > 0) {\n    // Generate a random index\n    let specificIndex = 234;\n\n    // Get the random file path\n    let specificFile = filePaths[specificIndex];\n\n    // Escape the file path or wrap it in quotes for safe usage in the command line\n    let escapedFilePath = `\"${specificFile.replace(/([\"\\\\$`])/g, '\\\\$1')}\"`;\n\n    // Assign it to msg.payload\n    msg.VideoToPlay = [escapedFilePath, null];\n} else {\n    // Handle the case where the array is empty or undefined\n    msg.VideoToPlay = [null, 'No files available to pick.'];\n}\n\nreturn msg;\n",
+        "func": "// Pick a specific episode BY NAME (index-based picking breaks when files change)\nconst WANT = \"S11E01\";   // <- edit: episode code to play\nconst filePaths = global.get('filePaths');\nlet file = Array.isArray(filePaths) ? filePaths.find(f => f.includes(\"/\" + WANT)) : null;\nif (file) {\n    const esc = `\"${file.replace(/([\"\\\\$`])/g, '\\\\$1')}\"`;\n    msg.VideoToPlay = [esc, null];\n    global.set(\"LatestVideo\", esc);\n    return [msg, null];\n}\nmsg.VideoToPlay = [null, `No file found for ${WANT}`];\nreturn [null, msg];\n",
         "outputs": 2,
         "timeout": "",
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 330,
-        "y": 220,
+        "x": 690,
+        "y": 280,
         "wires": [
             [
                 "c57c29c6c311acad"
             ],
-            []
+            [
+                "01850a0e7c90f579"
+            ]
         ]
     },
     {
@@ -1274,10 +1303,10 @@
         "payload": "",
         "payloadType": "date",
         "x": 140,
-        "y": 220,
+        "y": 200,
         "wires": [
             [
-                "42220720a19274df"
+                "chg_specific"
             ]
         ]
     },
@@ -1404,8 +1433,8 @@
         "z": "abad9a88ca0d6f8d",
         "g": "c946b06561167483",
         "name": "Set Sink",
-        "func": "// Store the selected speaker and previous volume in flow context\nconst previousVolume = global.get(\"currentVolume\") || 50; // Default volume\nglobal.set(\"selectedSpeaker\", msg.payload);\nmsg.payload = `XDG_RUNTIME_DIR=/run/user/1000 pactl set-default-sink '${msg.payload}' && pactl set-sink-volume '${msg.payload}' ${previousVolume}%`;\nreturn msg;",
-        "outputs": 1,
+        "func": "// Store selection, set default sink + volume, and persist\nconst previousVolume = global.get(\"currentVolume\") || 50; // Default volume\nconst sink = msg.payload;\nglobal.set(\"selectedSpeaker\", sink);\nconst save = { payload: JSON.stringify({ speaker: sink, volume: previousVolume }) };\n// Export once so BOTH pactl commands see XDG_RUNTIME_DIR\nmsg.payload = `export XDG_RUNTIME_DIR=/run/user/1000; pactl set-default-sink '${sink}' && pactl set-sink-volume '${sink}' ${previousVolume}%`;\nreturn [msg, save];\n",
+        "outputs": 2,
         "timeout": "",
         "noerr": 0,
         "initialize": "",
@@ -1416,6 +1445,9 @@
         "wires": [
             [
                 "c346c5e47d77aea3"
+            ],
+            [
+                "trig_save_audio"
             ]
         ]
     },
@@ -1432,8 +1464,8 @@
         "winHide": false,
         "oldrc": false,
         "name": "Exec",
-        "x": 1130,
-        "y": 600,
+        "x": 1150,
+        "y": 640,
         "wires": [
             [],
             [
@@ -1448,8 +1480,8 @@
         "z": "abad9a88ca0d6f8d",
         "g": "c946b06561167483",
         "name": "Set Volume",
-        "func": "// Adjust the volume for the current speaker\nconst selectedSpeaker = global.get(\"selectedSpeaker\");\nglobal.set(\"currentVolume\", msg.payload);\nif (selectedSpeaker) {\n    msg.payload = `XDG_RUNTIME_DIR=/run/user/1000 pactl set-sink-volume '${selectedSpeaker}' ${msg.payload}%`;\n    return msg;\n} else {\n    return null; // No speaker selected\n}",
-        "outputs": 1,
+        "func": "// Adjust the volume for the current speaker and persist it\nconst selectedSpeaker = global.get(\"selectedSpeaker\");\nglobal.set(\"currentVolume\", msg.payload);\nif (selectedSpeaker) {\n    const save = { payload: JSON.stringify({ speaker: selectedSpeaker, volume: msg.payload }) };\n    msg.payload = `XDG_RUNTIME_DIR=/run/user/1000 pactl set-sink-volume '${selectedSpeaker}' ${msg.payload}%`;\n    return [msg, save];\n}\nreturn [null, null]; // No speaker selected\n",
+        "outputs": 2,
         "timeout": "",
         "noerr": 0,
         "initialize": "",
@@ -1460,6 +1492,9 @@
         "wires": [
             [
                 "c346c5e47d77aea3"
+            ],
+            [
+                "trig_save_audio"
             ]
         ]
     },
@@ -1576,8 +1611,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 950,
-        "y": 280,
+        "x": 1230,
+        "y": 260,
         "wires": [
             [
                 "30a3fc1b1baa444b"
@@ -1601,8 +1636,8 @@
         "authType": "bearer",
         "senderr": false,
         "headers": [],
-        "x": 1110,
-        "y": 280,
+        "x": 1390,
+        "y": 260,
         "wires": [
             [
                 "a1b72512a9617549"
@@ -1618,8 +1653,8 @@
         "property": "payload",
         "action": "",
         "pretty": false,
-        "x": 930,
-        "y": 320,
+        "x": 1210,
+        "y": 300,
         "wires": [
             [
                 "5f225c2ead2d6aef",
@@ -1641,8 +1676,8 @@
         "targetType": "full",
         "statusVal": "payload",
         "statusType": "auto",
-        "x": 1090,
-        "y": 360,
+        "x": 1370,
+        "y": 340,
         "wires": []
     },
     {
@@ -1683,8 +1718,8 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 1110,
-        "y": 320,
+        "x": 1390,
+        "y": 300,
         "wires": [
             []
         ]
@@ -1889,7 +1924,7 @@
         "winHide": false,
         "oldrc": false,
         "name": "Exec",
-        "x": 990,
+        "x": 1050,
         "y": 1060,
         "wires": [
             [],
@@ -1909,7 +1944,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 850,
+        "x": 910,
         "y": 1060,
         "wires": [
             [
@@ -1937,7 +1972,7 @@
         "payloadType": "str",
         "topic": "",
         "topicType": "str",
-        "x": 700,
+        "x": 760,
         "y": 1060,
         "wires": [
             [
@@ -1959,8 +1994,281 @@
         "targetType": "msg",
         "statusVal": "payload",
         "statusType": "auto",
-        "x": 1190,
-        "y": 660,
+        "x": 1390,
+        "y": 640,
         "wires": []
+    },
+    {
+        "id": "trig_save_audio",
+        "type": "trigger",
+        "z": "abad9a88ca0d6f8d",
+        "g": "c946b06561167483",
+        "name": "debounce 2s (SD wear)",
+        "op1": "",
+        "op2": "",
+        "op1type": "nul",
+        "op2type": "payl",
+        "duration": "2",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 1170,
+        "y": 580,
+        "wires": [
+            [
+                "file_save_audio"
+            ]
+        ]
+    },
+    {
+        "id": "file_save_audio",
+        "type": "file",
+        "z": "abad9a88ca0d6f8d",
+        "g": "c946b06561167483",
+        "name": "Save speaker+volume",
+        "filename": "/home/pi/frasier-audio.json",
+        "filenameType": "str",
+        "appendNewline": false,
+        "createDir": false,
+        "overwriteFile": "true",
+        "encoding": "none",
+        "x": 1400,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "inj_restore_audio",
+        "type": "inject",
+        "z": "abad9a88ca0d6f8d",
+        "g": "773114dbb4414046",
+        "name": "Restore speaker+volume on start",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 200,
+        "y": 1060,
+        "wires": [
+            [
+                "filein_audio"
+            ]
+        ]
+    },
+    {
+        "id": "filein_audio",
+        "type": "file in",
+        "z": "abad9a88ca0d6f8d",
+        "g": "773114dbb4414046",
+        "name": "",
+        "filename": "/home/pi/frasier-audio.json",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 180,
+        "y": 1120,
+        "wires": [
+            [
+                "json_audio"
+            ]
+        ]
+    },
+    {
+        "id": "json_audio",
+        "type": "json",
+        "z": "abad9a88ca0d6f8d",
+        "g": "773114dbb4414046",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 370,
+        "y": 1120,
+        "wires": [
+            [
+                "fn_restore_audio"
+            ]
+        ]
+    },
+    {
+        "id": "fn_restore_audio",
+        "type": "function",
+        "z": "abad9a88ca0d6f8d",
+        "g": "773114dbb4414046",
+        "name": "Restore audio",
+        "func": "const s = msg.payload || {};\nconst speaker = String(s.speaker || \"\");\nconst volume = Number(s.volume);\n// Validate: values come from a file, so refuse anything odd before it hits a shell\nif (!/^[A-Za-z0-9_.\\-]+$/.test(speaker) || !(volume >= 0 && volume <= 150)) {\n    node.warn(\"Restore audio: ignoring invalid saved state\");\n    return null;\n}\nglobal.set(\"selectedSpeaker\", speaker);\nglobal.set(\"currentVolume\", volume);\nmsg.payload = `export XDG_RUNTIME_DIR=/run/user/1000; pactl set-default-sink '${speaker}' && pactl set-sink-volume '${speaker}' ${volume}%`;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 1120,
+        "wires": [
+            [
+                "exec_restore_audio"
+            ]
+        ]
+    },
+    {
+        "id": "exec_restore_audio",
+        "type": "exec",
+        "z": "abad9a88ca0d6f8d",
+        "g": "773114dbb4414046",
+        "command": "",
+        "addpay": "payload",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "Apply saved audio",
+        "x": 150,
+        "y": 1180,
+        "wires": [
+            [
+                "dbg_restore_audio"
+            ],
+            [
+                "dbg_restore_audio"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "dbg_restore_audio",
+        "type": "debug",
+        "z": "abad9a88ca0d6f8d",
+        "g": "773114dbb4414046",
+        "name": "restore audio",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 410,
+        "y": 1180,
+        "wires": []
+    },
+    {
+        "id": "exec_find_each",
+        "type": "exec",
+        "z": "abad9a88ca0d6f8d",
+        "g": "50f3b47b1d62d456",
+        "command": "find /home/pi/vids/ -maxdepth 1 -type f -iname \"s*\" | sort",
+        "addpay": false,
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "find (rescan)",
+        "x": 530,
+        "y": 200,
+        "wires": [
+            [
+                "fn_assign_each"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "fn_assign_each",
+        "type": "function",
+        "z": "abad9a88ca0d6f8d",
+        "g": "50f3b47b1d62d456",
+        "name": "Global Array (rescan)",
+        "func": "// Initialize an empty array to store file paths\nlet filePaths = [];\n\n// Check if the exec node returned stdout\nif (msg.payload) {\n    // Split the stdout by newlines to get individual file paths\n    filePaths = msg.payload.split('\\n').filter(line => line.trim() !== '');\n}\n\n// Assign the array to a global context variable\nglobal.set('filePaths', filePaths);\n\n// Optionally, you can pass a confirmation message\nmsg.payload = `Found ${filePaths.length} files.`;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 740,
+        "y": 180,
+        "wires": [
+            [
+                "sw_specific"
+            ]
+        ]
+    },
+    {
+        "id": "sw_specific",
+        "type": "switch",
+        "z": "abad9a88ca0d6f8d",
+        "g": "50f3b47b1d62d456",
+        "name": "specific?",
+        "property": "specific",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "true"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "outputs": 2,
+        "x": 540,
+        "y": 300,
+        "wires": [
+            [
+                "42220720a19274df"
+            ],
+            [
+                "function_pick_random"
+            ]
+        ]
+    },
+    {
+        "id": "chg_specific",
+        "type": "change",
+        "z": "abad9a88ca0d6f8d",
+        "g": "50f3b47b1d62d456",
+        "name": "specific = true",
+        "rules": [
+            {
+                "t": "set",
+                "p": "specific",
+                "pt": "msg",
+                "to": "true",
+                "tot": "bool"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 340,
+        "y": 200,
+        "wires": [
+            [
+                "exec_find_each"
+            ]
+        ]
     }
 ]
