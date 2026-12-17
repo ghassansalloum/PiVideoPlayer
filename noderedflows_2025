@@ -85,7 +85,8 @@
             "10292665f314fc6c",
             "0bdf25ad2db8b823",
             "a9237caf8c926fae",
-            "fn_build_vlc"
+            "fn_build_vlc",
+            "exec_mpv_audio"
         ],
         "x": 24,
         "y": 411.5,
@@ -697,7 +698,7 @@
         "type": "exec",
         "z": "abad9a88ca0d6f8d",
         "g": "7af0599b75ce96bf",
-        "command": "pkill vlc",
+        "command": "pkill vlc; pkill -x mpv; true",
         "addpay": "",
         "append": "",
         "useSpawn": "false",
@@ -1017,7 +1018,7 @@
         "type": "exec",
         "z": "abad9a88ca0d6f8d",
         "g": "ff624337f71e6c66",
-        "command": "pkill vlc",
+        "command": "pkill vlc; pkill -x mpv; true",
         "addpay": "",
         "append": "",
         "useSpawn": "false",
@@ -1942,7 +1943,7 @@
         "type": "function",
         "z": "abad9a88ca0d6f8d",
         "name": "Pause",
-        "func": "msg.payload = `echo \"pause\" | nc 127.0.0.1 4212`;\nreturn msg;",
+        "func": "// Pause/resume whichever player(s) are running: VLC via rc socket, mpv via its IPC socket\n// (-w1: VLC's rc socket never closes, so nc must time out or the 2nd command never runs)\nmsg.payload = `echo \"pause\" | nc -w1 127.0.0.1 4212 >/dev/null; echo '{\"command\":[\"cycle\",\"pause\"]}' | nc -U -w1 /tmp/frasier-mpv.sock >/dev/null 2>&1; true`;\nreturn msg;\n",
         "outputs": 1,
         "timeout": "",
         "noerr": 0,
@@ -2285,8 +2286,8 @@
         "z": "abad9a88ca0d6f8d",
         "g": "f95d023b77de1473",
         "name": "Stream to network",
-        "label": "Stream",
-        "tooltip": "http://192.168.2.61:8080/frasier",
+        "label": "Stream mode",
+        "tooltip": "ON: stream to network only (http://192.168.2.61:8080/frasier). OFF: LCD + AirPlay speaker",
         "group": "9d45a30a4bb6c499",
         "order": 12,
         "width": 2,
@@ -2388,8 +2389,8 @@
         "z": "abad9a88ca0d6f8d",
         "g": "7af0599b75ce96bf",
         "name": "Build VLC command",
-        "func": "// Local LCD playback always; optionally also stream (HTTP/MPEG-TS) to the network\nconst base = `XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus /usr/bin/cvlc --file-caching=10000  --no-fb-tty --vout fb --fbdev=/dev/fb0 --width 240 --extraintf rc --rc-host=127.0.0.1:4212 --quiet`;\nconst file = msg.VideoToPlay && msg.VideoToPlay[0];\nif (!file) return null;\nconst sout = global.get(\"streamEnabled\")\n    ? \" --sout '#duplicate{dst=display,dst=std{access=http,mux=ts,dst=:8080/frasier}}'\"\n    : \"\";\nmsg.payload = `${base}${sout} ${file} --play-and-exit`;\nreturn msg;\n",
-        "outputs": 1,
+        "func": "// Mode is chosen by the dashboard \"Stream mode\" switch (global.streamEnabled)\n//  OFF = screen mode : VLC video -> LCD (no audio) + mpv audio -> selected AirPlay sink\n//        (VLC's own audio output stutters on PipeWire's AirPlay sink; mpv is smooth)\n//  ON  = stream mode : VLC streams audio+video over HTTP :8080/frasier, nothing local\nconst common = \"XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus /usr/bin/cvlc --file-caching=10000 --extraintf rc --rc-host=127.0.0.1:4212 --quiet\";\nconst file = msg.VideoToPlay && msg.VideoToPlay[0];\nif (!file) return null;\n\nif (global.get(\"streamEnabled\")) {\n    const vlc = { ...msg, payload: `${common} --sout '#std{access=http,mux=ts,dst=:8080/frasier}' ${file} --play-and-exit` };\n    return [vlc, null];\n}\nconst vlc = { ...msg, payload: `${common} --no-fb-tty --vout fb --fbdev=/dev/fb0 --width 240 --no-audio ${file} --play-and-exit` };\nconst mpv = { ...msg, payload: `XDG_RUNTIME_DIR=/run/user/1000 mpv --no-video --ao=pulse --really-quiet --input-ipc-server=/tmp/frasier-mpv.sock ${file}` };\nreturn [vlc, mpv];\n",
+        "outputs": 2,
         "timeout": "",
         "noerr": 0,
         "initialize": "",
@@ -2400,7 +2401,33 @@
         "wires": [
             [
                 "fa0416a1027484fb"
+            ],
+            [
+                "exec_mpv_audio"
             ]
+        ]
+    },
+    {
+        "id": "exec_mpv_audio",
+        "type": "exec",
+        "z": "abad9a88ca0d6f8d",
+        "g": "7af0599b75ce96bf",
+        "command": "",
+        "addpay": "payload",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "mpv audio (screen mode)",
+        "x": 710,
+        "y": 540,
+        "wires": [
+            [],
+            [
+                "a9237caf8c926fae"
+            ],
+            []
         ]
     }
 ]
