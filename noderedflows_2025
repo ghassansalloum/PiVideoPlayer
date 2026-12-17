@@ -34,7 +34,7 @@
             "5f225c2ead2d6aef",
             "aeb9693662fa6b9d"
         ],
-        "x": 934,
+        "x": 994,
         "y": 119,
         "w": 572,
         "h": 262
@@ -84,12 +84,13 @@
             "fa0416a1027484fb",
             "10292665f314fc6c",
             "0bdf25ad2db8b823",
-            "a9237caf8c926fae"
+            "a9237caf8c926fae",
+            "fn_build_vlc"
         ],
-        "x": 14,
-        "y": 431.5,
-        "w": 632,
-        "h": 129.5
+        "x": 24,
+        "y": 411.5,
+        "w": 942,
+        "h": 237
     },
     {
         "id": "9aa3ae0427508409",
@@ -128,7 +129,7 @@
             "98c6b875a92557b4"
         ],
         "x": 14,
-        "y": 579,
+        "y": 659,
         "w": 632,
         "h": 182
     },
@@ -153,7 +154,7 @@
             "a34c56cbb99ba96c"
         ],
         "x": 14,
-        "y": 779,
+        "y": 859,
         "w": 632,
         "h": 182
     },
@@ -180,7 +181,7 @@
             "trig_save_audio",
             "file_save_audio"
         ],
-        "x": 654,
+        "x": 1014,
         "y": 419,
         "w": 872,
         "h": 269.5
@@ -198,12 +199,16 @@
             "inject_play_status",
             "ui_play_status",
             "888950209dc0b6a9",
-            "6d02d264a4b57d23"
+            "6d02d264a4b57d23",
+            "ui_stream_switch",
+            "fn_set_stream",
+            "mqtt_out_stream",
+            "mqtt_in_stream"
         ],
         "x": 654,
-        "y": 719,
-        "w": 612,
-        "h": 149.5
+        "y": 711.5,
+        "w": 1052,
+        "h": 157
     },
     {
         "id": "9cda0c66b63c010a",
@@ -222,7 +227,7 @@
             "c6440cf033c71087"
         ],
         "x": 654,
-        "y": 871.5,
+        "y": 891.5,
         "w": 692,
         "h": 137
     },
@@ -243,7 +248,7 @@
             "dbg_restore_audio"
         ],
         "x": 14,
-        "y": 1019,
+        "y": 1059,
         "w": 612,
         "h": 209.5
     },
@@ -701,10 +706,10 @@
         "oldrc": false,
         "name": "pkill vlc",
         "x": 160,
-        "y": 480,
+        "y": 540,
         "wires": [
             [
-                "fa0416a1027484fb",
+                "fn_build_vlc",
                 "10292665f314fc6c"
             ],
             [],
@@ -726,7 +731,7 @@
         "correl": "",
         "expiry": "",
         "broker": "7ad2277394b478ef",
-        "x": 1240,
+        "x": 1300,
         "y": 220,
         "wires": []
     },
@@ -750,7 +755,7 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1040,
+        "x": 1100,
         "y": 160,
         "wires": [
             [
@@ -816,7 +821,7 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1240,
+        "x": 1300,
         "y": 160,
         "wires": [
             [
@@ -837,7 +842,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1050,
+        "x": 1110,
         "y": 240,
         "wires": [
             [
@@ -861,7 +866,7 @@
         "targetType": "msg",
         "statusVal": "payload",
         "statusType": "auto",
-        "x": 1050,
+        "x": 1110,
         "y": 320,
         "wires": []
     },
@@ -870,16 +875,16 @@
         "type": "exec",
         "z": "abad9a88ca0d6f8d",
         "g": "7af0599b75ce96bf",
-        "command": "XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus /usr/bin/cvlc --file-caching=10000  --no-fb-tty --vout fb --fbdev=/dev/fb0 --width 240 --extraintf rc --rc-host=127.0.0.1:4212 --quiet ",
-        "addpay": "VideoToPlay[0]",
-        "append": "--play-and-exit",
+        "command": "",
+        "addpay": "payload",
+        "append": "",
         "useSpawn": "false",
         "timer": "",
         "winHide": false,
         "oldrc": false,
         "name": "CVLC",
-        "x": 330,
-        "y": 480,
+        "x": 710,
+        "y": 600,
         "wires": [
             [],
             [
@@ -921,7 +926,7 @@
         "statusVal": "VideoToPlay[0]",
         "statusType": "auto",
         "x": 340,
-        "y": 520,
+        "y": 480,
         "wires": []
     },
     {
@@ -947,8 +952,8 @@
         "links": [
             "b8fb5788d174801a"
         ],
-        "x": 55,
-        "y": 480,
+        "x": 65,
+        "y": 540,
         "wires": [
             [
                 "0ee5394a19ec2f9d"
@@ -974,7 +979,7 @@
         "allowrate": false,
         "outputs": 1,
         "x": 390,
-        "y": 660,
+        "y": 740,
         "wires": [
             [
                 "751d51dfcded41f7"
@@ -1000,7 +1005,7 @@
         "repair": false,
         "outputs": 1,
         "x": 240,
-        "y": 720,
+        "y": 800,
         "wires": [
             [
                 "49232eca1c1b13cc"
@@ -1021,7 +1026,7 @@
         "oldrc": false,
         "name": "",
         "x": 560,
-        "y": 660,
+        "y": 740,
         "wires": [
             [],
             [],
@@ -1040,7 +1045,7 @@
         "read": false,
         "bcm": true,
         "x": 110,
-        "y": 640,
+        "y": 720,
         "wires": [
             [
                 "49232eca1c1b13cc"
@@ -1069,7 +1074,7 @@
         "topic": "",
         "payloadType": "date",
         "x": 110,
-        "y": 680,
+        "y": 760,
         "wires": [
             [
                 "49232eca1c1b13cc"
@@ -1091,7 +1096,7 @@
         "rh": 0,
         "inputs": 0,
         "x": 110,
-        "y": 720,
+        "y": 800,
         "wires": [
             [
                 "92bcad8254dbf885"
@@ -1106,7 +1111,7 @@
         "name": "Shutdown",
         "info": "",
         "x": 100,
-        "y": 820,
+        "y": 900,
         "wires": []
     },
     {
@@ -1122,7 +1127,7 @@
         "read": false,
         "bcm": true,
         "x": 100,
-        "y": 860,
+        "y": 940,
         "wires": [
             [
                 "67678a223dc5bf97"
@@ -1143,7 +1148,7 @@
         "oldrc": false,
         "name": "",
         "x": 520,
-        "y": 860,
+        "y": 940,
         "wires": [
             [],
             [],
@@ -1159,7 +1164,7 @@
         "scope": null,
         "uncaught": false,
         "x": 100,
-        "y": 920,
+        "y": 1000,
         "wires": [
             [
                 "a34c56cbb99ba96c"
@@ -1181,7 +1186,7 @@
         "statusVal": "",
         "statusType": "auto",
         "x": 250,
-        "y": 920,
+        "y": 1000,
         "wires": []
     },
     {
@@ -1198,8 +1203,8 @@
         "targetType": "full",
         "statusVal": "VideoToPlay[0]",
         "statusType": "auto",
-        "x": 540,
-        "y": 480,
+        "x": 860,
+        "y": 600,
         "wires": []
     },
     {
@@ -1253,7 +1258,7 @@
         "topic": "topic",
         "topicType": "msg",
         "x": 250,
-        "y": 620,
+        "y": 700,
         "wires": [
             [
                 "49232eca1c1b13cc"
@@ -1330,7 +1335,7 @@
         "topic": "topic",
         "topicType": "msg",
         "className": "",
-        "x": 770,
+        "x": 1130,
         "y": 580,
         "wires": [
             [
@@ -1351,7 +1356,7 @@
         "winHide": false,
         "oldrc": false,
         "name": "List Sinks",
-        "x": 760,
+        "x": 1120,
         "y": 520,
         "wires": [
             [
@@ -1374,7 +1379,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 940,
+        "x": 1300,
         "y": 520,
         "wires": [
             [
@@ -1401,7 +1406,7 @@
         "topic": "",
         "payload": "",
         "payloadType": "date",
-        "x": 780,
+        "x": 1140,
         "y": 460,
         "wires": [
             [
@@ -1423,7 +1428,7 @@
         "targetType": "msg",
         "statusVal": "payload",
         "statusType": "auto",
-        "x": 1130,
+        "x": 1490,
         "y": 520,
         "wires": []
     },
@@ -1433,14 +1438,14 @@
         "z": "abad9a88ca0d6f8d",
         "g": "c946b06561167483",
         "name": "Set Sink",
-        "func": "// Store selection, set default sink + volume, and persist\nconst previousVolume = global.get(\"currentVolume\") || 50; // Default volume\nconst sink = msg.payload;\nglobal.set(\"selectedSpeaker\", sink);\nconst save = { payload: JSON.stringify({ speaker: sink, volume: previousVolume }) };\n// Export once so BOTH pactl commands see XDG_RUNTIME_DIR\nmsg.payload = `export XDG_RUNTIME_DIR=/run/user/1000; pactl set-default-sink '${sink}' && pactl set-sink-volume '${sink}' ${previousVolume}%`;\nreturn [msg, save];\n",
+        "func": "// Store selection, set default sink + volume, and persist\nconst previousVolume = global.get(\"currentVolume\") || 50; // Default volume\nconst sink = msg.payload;\nglobal.set(\"selectedSpeaker\", sink);\nconst save = { payload: JSON.stringify({ speaker: global.get(\"selectedSpeaker\") || \"\", volume: global.get(\"currentVolume\") || 50, stream: !!global.get(\"streamEnabled\") }) };\n// Export once so BOTH pactl commands see XDG_RUNTIME_DIR\nmsg.payload = `export XDG_RUNTIME_DIR=/run/user/1000; pactl set-default-sink '${sink}' && pactl set-sink-volume '${sink}' ${previousVolume}%`;\nreturn [msg, save];\n",
         "outputs": 2,
         "timeout": "",
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 940,
+        "x": 1300,
         "y": 580,
         "wires": [
             [
@@ -1464,7 +1469,7 @@
         "winHide": false,
         "oldrc": false,
         "name": "Exec",
-        "x": 1150,
+        "x": 1510,
         "y": 640,
         "wires": [
             [],
@@ -1480,14 +1485,14 @@
         "z": "abad9a88ca0d6f8d",
         "g": "c946b06561167483",
         "name": "Set Volume",
-        "func": "// Adjust the volume for the current speaker and persist it\nconst selectedSpeaker = global.get(\"selectedSpeaker\");\nglobal.set(\"currentVolume\", msg.payload);\nif (selectedSpeaker) {\n    const save = { payload: JSON.stringify({ speaker: selectedSpeaker, volume: msg.payload }) };\n    msg.payload = `XDG_RUNTIME_DIR=/run/user/1000 pactl set-sink-volume '${selectedSpeaker}' ${msg.payload}%`;\n    return [msg, save];\n}\nreturn [null, null]; // No speaker selected\n",
+        "func": "// Adjust the volume for the current speaker and persist it\nconst selectedSpeaker = global.get(\"selectedSpeaker\");\nglobal.set(\"currentVolume\", msg.payload);\nif (selectedSpeaker) {\n    const save = { payload: JSON.stringify({ speaker: global.get(\"selectedSpeaker\") || \"\", volume: global.get(\"currentVolume\") || 50, stream: !!global.get(\"streamEnabled\") }) };\n    msg.payload = `XDG_RUNTIME_DIR=/run/user/1000 pactl set-sink-volume '${selectedSpeaker}' ${msg.payload}%`;\n    return [msg, save];\n}\nreturn [null, null]; // No speaker selected\n",
         "outputs": 2,
         "timeout": "",
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 950,
+        "x": 1310,
         "y": 640,
         "wires": [
             [
@@ -1518,7 +1523,7 @@
         "max": 100,
         "step": "5",
         "className": "",
-        "x": 780,
+        "x": 1140,
         "y": 640,
         "wires": [
             [
@@ -1594,7 +1599,7 @@
         "font": "",
         "fontSize": "",
         "color": "#000000",
-        "x": 1160,
+        "x": 1060,
         "y": 760,
         "wires": []
     },
@@ -1611,7 +1616,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1230,
+        "x": 1290,
         "y": 260,
         "wires": [
             [
@@ -1636,7 +1641,7 @@
         "authType": "bearer",
         "senderr": false,
         "headers": [],
-        "x": 1390,
+        "x": 1450,
         "y": 260,
         "wires": [
             [
@@ -1653,7 +1658,7 @@
         "property": "payload",
         "action": "",
         "pretty": false,
-        "x": 1210,
+        "x": 1270,
         "y": 300,
         "wires": [
             [
@@ -1676,7 +1681,7 @@
         "targetType": "full",
         "statusVal": "payload",
         "statusType": "auto",
-        "x": 1370,
+        "x": 1430,
         "y": 340,
         "wires": []
     },
@@ -1696,7 +1701,7 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 980,
+        "x": 1340,
         "y": 460,
         "wires": [
             []
@@ -1718,7 +1723,7 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 1390,
+        "x": 1450,
         "y": 300,
         "wires": [
             []
@@ -1738,7 +1743,7 @@
         "finalize": "",
         "libs": [],
         "x": 770,
-        "y": 920,
+        "y": 940,
         "wires": [
             [
                 "29eb355531468921"
@@ -1760,7 +1765,7 @@
         "oldrc": false,
         "name": "Exec",
         "x": 930,
-        "y": 920,
+        "y": 940,
         "wires": [
             [
                 "ae8308fc30f6eaee"
@@ -1791,7 +1796,7 @@
         "topic": "",
         "topicType": "str",
         "x": 1250,
-        "y": 920,
+        "y": 940,
         "wires": [
             [
                 "fe147db56d0e59fe"
@@ -1812,7 +1817,7 @@
         "finalize": "",
         "libs": [],
         "x": 1080,
-        "y": 920,
+        "y": 940,
         "wires": [
             [
                 "a6cd3f97a7fccf0b"
@@ -1833,7 +1838,7 @@
         "finalize": "",
         "libs": [],
         "x": 1090,
-        "y": 960,
+        "y": 980,
         "wires": [
             [
                 "c6440cf033c71087"
@@ -1854,7 +1859,7 @@
         "oldrc": false,
         "name": "Exec",
         "x": 1230,
-        "y": 960,
+        "y": 980,
         "wires": [
             [],
             [],
@@ -1994,7 +1999,7 @@
         "targetType": "msg",
         "statusVal": "payload",
         "statusType": "auto",
-        "x": 1390,
+        "x": 1750,
         "y": 640,
         "wires": []
     },
@@ -2016,7 +2021,7 @@
         "bytopic": "all",
         "topic": "topic",
         "outputs": 1,
-        "x": 1170,
+        "x": 1530,
         "y": 580,
         "wires": [
             [
@@ -2036,7 +2041,7 @@
         "createDir": false,
         "overwriteFile": "true",
         "encoding": "none",
-        "x": 1400,
+        "x": 1760,
         "y": 580,
         "wires": [
             []
@@ -2061,7 +2066,7 @@
         "payload": "",
         "payloadType": "date",
         "x": 200,
-        "y": 1060,
+        "y": 1100,
         "wires": [
             [
                 "filein_audio"
@@ -2082,7 +2087,7 @@
         "encoding": "none",
         "allProps": false,
         "x": 180,
-        "y": 1120,
+        "y": 1160,
         "wires": [
             [
                 "json_audio"
@@ -2099,7 +2104,7 @@
         "action": "obj",
         "pretty": false,
         "x": 370,
-        "y": 1120,
+        "y": 1160,
         "wires": [
             [
                 "fn_restore_audio"
@@ -2112,18 +2117,21 @@
         "z": "abad9a88ca0d6f8d",
         "g": "773114dbb4414046",
         "name": "Restore audio",
-        "func": "const s = msg.payload || {};\nconst speaker = String(s.speaker || \"\");\nconst volume = Number(s.volume);\n// Validate: values come from a file, so refuse anything odd before it hits a shell\nif (!/^[A-Za-z0-9_.\\-]+$/.test(speaker) || !(volume >= 0 && volume <= 150)) {\n    node.warn(\"Restore audio: ignoring invalid saved state\");\n    return null;\n}\nglobal.set(\"selectedSpeaker\", speaker);\nglobal.set(\"currentVolume\", volume);\nmsg.payload = `export XDG_RUNTIME_DIR=/run/user/1000; pactl set-default-sink '${speaker}' && pactl set-sink-volume '${speaker}' ${volume}%`;\nreturn msg;\n",
-        "outputs": 1,
+        "func": "const s = msg.payload || {};\nlet cmd = null;\nconst speaker = String(s.speaker || \"\");\nconst volume = Number(s.volume);\n// Values come from a file: validate before anything reaches a shell\nif (/^[A-Za-z0-9_.\\-]+$/.test(speaker) && volume >= 0 && volume <= 150) {\n    global.set(\"selectedSpeaker\", speaker);\n    global.set(\"currentVolume\", volume);\n    cmd = { payload: `export XDG_RUNTIME_DIR=/run/user/1000; pactl set-default-sink '${speaker}' && pactl set-sink-volume '${speaker}' ${volume}%` };\n}\nconst stream = (s.stream === true);\nglobal.set(\"streamEnabled\", stream);\nreturn [cmd, { payload: stream }];\n",
+        "outputs": 2,
         "timeout": "",
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
         "x": 520,
-        "y": 1120,
+        "y": 1160,
         "wires": [
             [
                 "exec_restore_audio"
+            ],
+            [
+                "ui_stream_switch"
             ]
         ]
     },
@@ -2141,7 +2149,7 @@
         "oldrc": false,
         "name": "Apply saved audio",
         "x": 150,
-        "y": 1180,
+        "y": 1220,
         "wires": [
             [
                 "dbg_restore_audio"
@@ -2167,7 +2175,7 @@
         "statusVal": "",
         "statusType": "auto",
         "x": 410,
-        "y": 1180,
+        "y": 1220,
         "wires": []
     },
     {
@@ -2268,6 +2276,130 @@
         "wires": [
             [
                 "exec_find_each"
+            ]
+        ]
+    },
+    {
+        "id": "ui_stream_switch",
+        "type": "ui_switch",
+        "z": "abad9a88ca0d6f8d",
+        "g": "f95d023b77de1473",
+        "name": "Stream to network",
+        "label": "Stream",
+        "tooltip": "http://192.168.2.61:8080/frasier",
+        "group": "9d45a30a4bb6c499",
+        "order": 12,
+        "width": 2,
+        "height": 1,
+        "passthru": false,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 1290,
+        "y": 760,
+        "wires": [
+            [
+                "fn_set_stream"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_in_stream",
+        "type": "mqtt in",
+        "z": "abad9a88ca0d6f8d",
+        "g": "f95d023b77de1473",
+        "name": "frasier/stream",
+        "topic": "frasier/stream",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "7ad2277394b478ef",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1370,
+        "y": 820,
+        "wires": [
+            [
+                "fn_set_stream"
+            ]
+        ]
+    },
+    {
+        "id": "fn_set_stream",
+        "type": "function",
+        "z": "abad9a88ca0d6f8d",
+        "g": "f95d023b77de1473",
+        "name": "Set stream flag",
+        "func": "// Accepts true/false, \"on\"/\"off\", \"true\"/\"false\", 1/0 (dashboard switch or MQTT frasier/stream)\nconst p = String(msg.payload).toLowerCase();\nconst on = (p === \"true\" || p === \"on\" || p === \"1\");\nconst off = (p === \"false\" || p === \"off\" || p === \"0\");\nif (!on && !off) { node.warn(\"stream toggle: unexpected payload \" + msg.payload); return null; }\nglobal.set(\"streamEnabled\", on);\nreturn [\n  { payload: JSON.stringify({ speaker: global.get(\"selectedSpeaker\") || \"\", volume: global.get(\"currentVolume\") || 50, stream: !!global.get(\"streamEnabled\") }) },                                   // 1: persist\n  { topic: \"frasier/stream/state\", payload: on ? \"on\" : \"off\" }, // 2: retained state for HA\n  { payload: on }                                               // 3: sync dashboard switch\n];\n",
+        "outputs": 3,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1520,
+        "y": 760,
+        "wires": [
+            [
+                "trig_save_audio"
+            ],
+            [
+                "mqtt_out_stream"
+            ],
+            [
+                "ui_stream_switch"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_out_stream",
+        "type": "mqtt out",
+        "z": "abad9a88ca0d6f8d",
+        "g": "f95d023b77de1473",
+        "name": "stream state",
+        "topic": "",
+        "qos": "1",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "7ad2277394b478ef",
+        "x": 1610,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "fn_build_vlc",
+        "type": "function",
+        "z": "abad9a88ca0d6f8d",
+        "g": "7af0599b75ce96bf",
+        "name": "Build VLC command",
+        "func": "// Local LCD playback always; optionally also stream (HTTP/MPEG-TS) to the network\nconst base = `XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus /usr/bin/cvlc --file-caching=10000  --no-fb-tty --vout fb --fbdev=/dev/fb0 --width 240 --extraintf rc --rc-host=127.0.0.1:4212 --quiet`;\nconst file = msg.VideoToPlay && msg.VideoToPlay[0];\nif (!file) return null;\nconst sout = global.get(\"streamEnabled\")\n    ? \" --sout '#duplicate{dst=display,dst=std{access=http,mux=ts,dst=:8080/frasier}}'\"\n    : \"\";\nmsg.payload = `${base}${sout} ${file} --play-and-exit`;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 600,
+        "wires": [
+            [
+                "fa0416a1027484fb"
             ]
         ]
     }
